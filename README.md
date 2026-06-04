@@ -2,6 +2,9 @@
 
 **Zero-config parallel execution of specialized AI sub-agents for OpenCode — 100% free models.**
 
+🌐 **Site:** [https://nalrom.github.io/oh-my-openagent/](https://nalrom.github.io/oh-my-openagent/)
+📦 **Repo:** [https://github.com/nalrom/oh-my-openagent](https://github.com/nalrom/oh-my-openagent)
+
 Replace your single-model OpenCode setup with a team of 7 specialized sub-agents, each running the best free model for their job. All working in parallel.
 
 ## 📦 Installation
