@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oh-my-openagent — Free Specialized Agents for OpenCode</title>
+<meta name="description" content="Zero-config parallel execution of specialized AI sub-agents for OpenCode. 7 specialized agents, all free, all working in parallel.">
+<meta property="og:title" content="oh-my-openagent — Free Specialized Agents for OpenCode">
+<meta property="og:description" content="Zero-config parallel execution of specialized AI sub-agents for OpenCode. 7 specialized agents, all free, all working in parallel.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="oh-my-openagent — Free Specialized Agents for OpenCode">
+<meta name="twitter:description" content="Zero-config parallel execution of specialized AI sub-agents for OpenCode. 7 specialized agents, all free, all working in parallel.">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;line-height:1.6;overflow-x:hidden}
+
+:root{
+  /* spacing scale (4px base) */
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;
+  --space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;
+  --space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;
+
+  /* typography scale */
+  --text-xs:.75rem;--text-sm:.875rem;--text-base:1rem;--text-lg:1.125rem;
+  --text-xl:1.25rem;--text-2xl:1.5rem;--text-3xl:1.875rem;--text-4xl:2.25rem;
+  --text-5xl:3rem;--text-6xl:3.75rem;--text-7xl:4.5rem;
+
+  /* border radius */
+  --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;
+  --radius-2xl:1.5rem;--radius-full:9999px;
+
+  /* shadows */
+  --shadow-sm:0 1px 2px rgba(0,0,0,.08);
+  --shadow-md:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);
+  --shadow-lg:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);
+  --shadow-xl:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);
+  --shadow-glow:0 0 20px rgba(99,102,241,.15);
+
+  /* transitions */
+  --ease-out-expo:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --duration-fast:.15s;--duration-normal:.3s;--duration-slow:.5s;
+}
+
+/* ============================================================
+   THEMES
+   ============================================================ */
+:root,[data-theme="dark"]{
+  --bg-primary:#080c18;
+  --bg-secondary:#0f172a;
+  --bg-tertiary:#1e293b;
+  --bg-card:#1a2332;
+  --bg-card-hover:#1e293b;
+  --bg-elevated:#1e293b;
+  --text-primary:#f1f5f9;
+  --text-secondary:#94a3b8;
+  --text-muted:#475569;
+  --text-inverse:#0f172a;
+  --border-subtle:rgba(51,65,85,.4);
+  --border-card:rgba(51,65,85,.6);
+  --border-hover:rgba(99,102,241,.3);
+  --accent-primary:#6366f1;
+  --accent-primary-hover:#818cf8;
+  --accent-secondary:#14b8a6;
+  --accent-free:#10b981;
+  --accent-free-bg:rgba(16,185,129,.1);
+  --accent-pro:#f59e0b;
+  --accent-pro-bg:rgba(245,158,11,.1);
+  --accent-warm:#f97316;
+  --success:#10b981;
+  --success-bg:rgba(16,185,129,.1);
+  --glass-bg:rgba(15,23,42,.6);
+  --glass-border:rgba(51,65,85,.3);
+  --gradient-1:#6366f1;
+  --gradient-2:#14b8a6;
+  --gradient-3:#f59e0b;
+  --mesh-color1:rgba(99,102,241,.08);
+  --mesh-color2:rgba(20,184,166,.06);
+  --mesh-color3:rgba(245,158,11,.04);
+  --code-bg:#0d1117;
+  --code-text:#e6edf3;
+  --shadow-card:0 8px 32px rgba(0,0,0,.3);
+  --syntax-key:#ff7b72;--syntax-str:#a5d6ff;--syntax-fn:#d2a8ff;
+  --syntax-op:#79c0ff;--syntax-num:#79c0ff;--syntax-bool:#ffa657;
+  --nav-blur:rgba(8,12,24,.85);
+  --scrollbar-bg:#0f172a;
+  --scrollbar-thumb:#334155;
+}
+
+[data-theme="light"]{
+  --bg-primary:#f8fafc;
+  --bg-secondary:#f1f5f9;
+  --bg-tertiary:#e2e8f0;
+  --bg-card:#ffffff;
+  --bg-card-hover:#f8fafc;
+  --bg-elevated:#ffffff;
+  --text-primary:#0f172a;
+  --text-secondary:#475569;
+  --text-muted:#94a3b8;
+  --text-inverse:#f1f5f9;
+  --border-subtle:rgba(226,232,240,.8);
+  --border-card:#e2e8f0;
+  --border-hover:rgba(99,102,241,.4);
+  --accent-primary:#4f46e5;
+  --accent-primary-hover:#6366f1;
+  --accent-secondary:#0d9488;
+  --accent-free:#059669;
+  --accent-free-bg:rgba(5,150,105,.08);
+  --accent-pro:#d97706;
+  --accent-pro-bg:rgba(217,119,6,.08);
+  --accent-warm:#ea580c;
+  --success:#059669;
+  --success-bg:rgba(5,150,105,.08);
+  --glass-bg:rgba(255,255,255,.7);
+  --glass-border:rgba(226,232,240,.6);
+  --gradient-1:#4f46e5;
+  --gradient-2:#0d9488;
+  --gradient-3:#d97706;
+  --mesh-color1:rgba(79,70,229,.06);
+  --mesh-color2:rgba(13,148,136,.04);
+  --mesh-color3:rgba(217,119,6,.03);
+  --code-bg:#f6f8fa;
+  --code-text:#24292f;
+  --shadow-card:0 8px 32px rgba(0,0,0,.08);
+  --syntax-key:#cf222e;--syntax-str:#0550ae;--syntax-fn:#8250df;
+  --syntax-op:#0550ae;--syntax-num:#0550ae;--syntax-bool:#cf222e;
+  --nav-blur:rgba(248,250,252,.85);
+  --scrollbar-bg:#f1f5f9;
+  --scrollbar-thumb:#cbd5e1;
+}
+
+/* ============================================================
+   BASE & UTILITY
+   ============================================================ */
+body{background:var(--bg-primary);color:var(--text-primary);transition:background var(--duration-normal),color var(--duration-normal)}
+::selection{background:var(--accent-primary);color:#fff}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--scrollbar-bg)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:var(--radius-full)}
+
+a{color:var(--accent-primary);text-decoration:none;transition:color var(--duration-fast)}
+a:hover{color:var(--accent-primary-hover)}
+a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px;border-radius:var(--radius-sm)}
+
+img{max-width:100%;display:block}
+button{cursor:pointer;font:inherit;border:none;background:none;color:inherit}
+button:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--space-6)}
+.section{padding:var(--space-24) 0}
+.section-label{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-primary);margin-bottom:var(--space-4)}
+.section-label::before{content:'';width:1.5rem;height:1.5px;background:var(--accent-primary)}
+.section-title{font-size:var(--text-3xl);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:var(--space-4)}
+@media(min-width:768px){.section-title{font-size:var(--text-4xl)}}
+@media(min-width:1024px){.section-title{font-size:var(--text-5xl)}}
+.section-subtitle{font-size:var(--text-lg);color:var(--text-secondary);max-width:640px;line-height:1.7}
+
+/* reveal animations */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease-out-expo),transform .8s var(--ease-out-expo)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-scale{opacity:0;transform:scale(.92);transition:opacity .8s var(--ease-out-expo),transform .8s var(--ease-out-expo)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+
+/* ============================================================
+   ANIMATED BACKGROUND
+   ============================================================ */
+.bg-mesh{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.bg-mesh .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;animation:orb-drift 20s ease-in-out infinite}
+.bg-mesh .orb:nth-child(1){width:600px;height:600px;background:var(--mesh-color1);top:-10%;left:-5%;animation-delay:0s}
+.bg-mesh .orb:nth-child(2){width:500px;height:500px;background:var(--mesh-color2);bottom:-5%;right:-3%;animation-delay:-7s}
+.bg-mesh .orb:nth-child(3){width:400px;height:400px;background:var(--mesh-color3);top:40%;left:50%;transform:translateX(-50%);animation-delay:-14s}
+@keyframes orb-drift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(40px,-30px) scale(1.05)}
+  50%{transform:translate(-20px,20px) scale(.95)}
+  75%{transform:translate(30px,40px) scale(1.02)}
+}
+
+.bg-grid{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(var(--border-subtle) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border-subtle) 1px,transparent 1px);
+  background-size:60px 60px;opacity:.3;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black,transparent 80%)
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:var(--space-4) 0;transition:all var(--duration-normal)}
+.navbar.scrolled{background:var(--nav-blur);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border-subtle)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between}
+.navbar-logo{display:flex;align-items:center;gap:var(--space-3);font-weight:700;font-size:var(--text-lg);letter-spacing:-.02em;color:var(--text-primary)}
+.navbar-logo svg{width:28px;height:28px;flex-shrink:0}
+.navbar-logo span span{color:var(--accent-primary)}
+.nav-links{display:none;align-items:center;gap:var(--space-6)}
+@media(min-width:768px){.nav-links{display:flex}}
+.nav-links a{font-size:var(--text-sm);font-weight:500;color:var(--text-secondary);padding:var(--space-1) 0;border-bottom:1.5px solid transparent;transition:color var(--duration-fast),border-color var(--duration-fast)}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--text-primary);border-color:var(--accent-primary)}
+.nav-actions{display:flex;align-items:center;gap:var(--space-3)}
+.theme-toggle{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-md);background:var(--bg-tertiary);border:1px solid var(--border-subtle);transition:all var(--duration-fast);position:relative}
+.theme-toggle:hover{background:var(--bg-card-hover);border-color:var(--border-hover)}
+.theme-toggle svg{width:18px;height:18px;position:absolute;transition:opacity var(--duration-normal),transform var(--duration-normal)}
+.theme-toggle .sun{opacity:0;transform:rotate(-90deg) scale(.5)}
+[data-theme="dark"] .theme-toggle .sun{opacity:1;transform:rotate(0) scale(1)}
+[data-theme="dark"] .theme-toggle .moon{opacity:0;transform:rotate(90deg) scale(.5)}
+[data-theme="light"] .theme-toggle .sun{opacity:0;transform:rotate(90deg) scale(.5)}
+[data-theme="light"] .theme-toggle .moon{opacity:1;transform:rotate(0) scale(1)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding-top:80px;overflow:hidden}
+.hero-content{text-align:center;padding:var(--space-12) 0}
+.hero-badge{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);background:var(--success-bg);border:1px solid rgba(16,185,129,.2);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600;color:var(--accent-free);margin-bottom:var(--space-6);letter-spacing:.02em}
+.hero-badge svg{width:14px;height:14px}
+.hero h1{font-size:clamp(2rem,6vw,var(--text-7xl));font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:var(--space-6)}
+.hero h1 .gradient-text{background:linear-gradient(135deg,var(--gradient-1),var(--gradient-2),var(--gradient-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(var(--text-base),2vw,var(--text-xl));color:var(--text-secondary);max-width:600px;margin:0 auto var(--space-8);line-height:1.7}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-4);justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-6);border-radius:var(--radius-lg);font-size:var(--text-sm);font-weight:600;transition:all var(--duration-fast) var(--ease-spring);position:relative;overflow:hidden}
+.btn-primary{background:var(--accent-primary);color:#fff;box-shadow:0 4px 14px rgba(99,102,241,.3)}
+.btn-primary:hover{background:var(--accent-primary-hover);transform:translateY(-2px);box-shadow:0 8px 25px rgba(99,102,241,.4)}
+.btn-primary:active{transform:translateY(0)}
+.btn-secondary{background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border-card)}
+.btn-secondary:hover{background:var(--bg-card-hover);border-color:var(--accent-primary);transform:translateY(-2px)}
+.btn-secondary:active{transform:translateY(0)}
+.btn svg{width:16px;height:16px;flex-shrink:0}
+
+.hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-8);margin-top:var(--space-12);padding-top:var(--space-8);border-top:1px solid var(--border-subtle)}
+.hero-stat{text-align:center}
+.hero-stat-number{font-size:var(--text-2xl);font-weight:800;letter-spacing:-.02em}
+.hero-stat-number .accent-free{color:var(--accent-free)}
+.hero-stat-number .accent-primary{color:var(--accent-primary)}
+.hero-stat-label{font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-1)}
+
+/* floating agent tags */
+.agent-floats{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.agent-float{position:absolute;padding:var(--space-2) var(--space-4);background:var(--glass-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--glass-border);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:500;color:var(--text-secondary);animation:float 8s var(--ease-out-expo) infinite;opacity:0;white-space:nowrap}
+.agent-float:nth-child(1){top:15%;left:5%;animation-delay:0s}
+.agent-float:nth-child(2){top:20%;right:8%;animation-delay:-1.5s}
+.agent-float:nth-child(3){bottom:30%;left:10%;animation-delay:-3s}
+.agent-float:nth-child(4){bottom:25%;right:5%;animation-delay:-4.5s}
+.agent-float:nth-child(5){top:45%;left:2%;animation-delay:-6s}
+.agent-float:nth-child(6){top:50%;right:3%;animation-delay:-2s}
+@keyframes float{
+  0%,100%{opacity:0;transform:translateY(10px)}
+  10%,90%{opacity:1;transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+
+/* ============================================================
+   FEATURES
+   ============================================================ */
+.features{position:relative;z-index:1}
+.features-header{text-align:center;margin-bottom:var(--space-16)}
+.features-header .section-title{margin-bottom:var(--space-4)}
+.features-header .section-subtitle{margin:0 auto}
+.features-grid{display:grid;grid-template-columns:1fr;gap:var(--space-5)}
+@media(min-width:540px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.features-grid{grid-template-columns:repeat(4,1fr)}}
+.feature-card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius-xl);padding:var(--space-6);transition:all var(--duration-normal) var(--ease-out-expo);position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent-primary),transparent);opacity:0;transition:opacity var(--duration-normal)}
+.feature-card:hover{transform:translateY(-4px);border-color:var(--border-hover);box-shadow:0 16px 40px rgba(0,0,0,.2)}
+.feature-card:hover::before{opacity:1}
+.feature-card-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-lg);background:rgba(99,102,241,.1);margin-bottom:var(--space-4)}
+.feature-card-icon svg{width:20px;height:20px;color:var(--accent-primary)}
+.feature-card h3{font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-2);letter-spacing:-.01em}
+.feature-card p{font-size:var(--text-sm);color:var(--text-secondary);line-height:1.7}
+.feature-card .tag{display:inline-block;padding:2px 8px;border-radius:var(--radius-full);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:var(--space-3)}
+.tag-free{background:var(--accent-free-bg);color:var(--accent-free);border:1px solid rgba(16,185,129,.2)}
+.tag-pro{background:var(--accent-pro-bg);color:var(--accent-pro);border:1px solid rgba(245,158,11,.2)}
+.tag-core{background:rgba(99,102,241,.1);color:var(--accent-primary);border:1px solid rgba(99,102,241,.2)}
+
+/* ============================================================
+   HOW IT WORKS
+   ============================================================ */
+.how-it-works{position:relative;z-index:1}
+.how-header{text-align:center;margin-bottom:var(--space-16)}
+.how-header .section-subtitle{margin:0 auto}
+.steps{display:grid;grid-template-columns:1fr;gap:var(--space-0);position:relative}
+@media(min-width:768px){.steps{grid-template-columns:1fr 1fr 1fr 1fr}}
+.step{text-align:center;padding:var(--space-6);position:relative}
+.step:not(:last-child)::after{content:'';position:absolute;top:32px;right:-8px;width:16px;height:16px;border-top:2px dashed var(--accent-primary);border-right:2px dashed var(--accent-primary);opacity:.4;display:none}
+@media(min-width:768px){.step:not(:last-child)::after{display:block}}
+.step-number{width:64px;height:64px;display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-4);border-radius:var(--radius-2xl);background:var(--bg-card);border:1px solid var(--border-card);font-size:var(--text-xl);font-weight:800;color:var(--accent-primary);position:relative;transition:all var(--duration-normal)}
+.step:hover .step-number{border-color:var(--accent-primary);box-shadow:var(--shadow-glow);transform:scale(1.05)}
+.step h3{font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-2);letter-spacing:-.01em}
+.step p{font-size:var(--text-sm);color:var(--text-secondary);line-height:1.7;max-width:260px;margin:0 auto}
+.step-arrow{display:none;position:absolute;top:28px;right:-20px;color:var(--accent-primary);opacity:.4}
+@media(min-width:768px){.step-arrow{display:block}}
+.step-arrow svg{width:24px;height:24px}
+
+/* ============================================================
+   ARCHITECTURE
+   ============================================================ */
+.architecture{position:relative;z-index:1}
+.arch-header{text-align:center;margin-bottom:var(--space-16)}
+.arch-header .section-subtitle{margin:0 auto}
+
+.arch-diagram{position:relative;max-width:900px;margin:0 auto}
+.arch-center{width:140px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto var(--space-8);border-radius:50%;background:var(--accent-primary);box-shadow:0 0 40px rgba(99,102,241,.25);position:relative;z-index:2;animation:pulse-glow 3s ease-in-out infinite}
+@keyframes pulse-glow{
+  0%,100%{box-shadow:0 0 40px rgba(99,102,241,.25)}
+  50%{box-shadow:0 0 60px rgba(99,102,241,.4)}
+}
+.arch-center svg{width:28px;height:28px;color:#fff;margin-bottom:4px}
+.arch-center span{font-size:var(--text-xs);font-weight:700;color:#fff;letter-spacing:.02em;text-align:center;line-height:1.3}
+
+.arch-ring{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--space-4);max-width:900px;margin:0 auto}
+.arch-node{background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius-lg);padding:var(--space-4);text-align:center;transition:all var(--duration-normal) var(--ease-out-expo);position:relative}
+.arch-node:hover{transform:translateY(-3px);border-color:var(--border-hover);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.arch-node-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-2);border-radius:var(--radius-md);background:rgba(99,102,241,.1)}
+.arch-node-icon svg{width:16px;height:16px;color:var(--accent-primary)}
+.arch-node-name{font-size:var(--text-xs);font-weight:700;margin-bottom:2px;letter-spacing:-.01em}
+.arch-node-model{font-size:10px;color:var(--text-muted);font-family:'SF Mono','Fira Code','Cascadia Code',monospace;word-break:break-all}
+
+.arch-categories{margin-top:var(--space-10);padding:var(--space-8);background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius-xl)}
+.arch-categories h4{font-size:var(--text-sm);font-weight:700;letter-spacing:-.01em;margin-bottom:var(--space-4);text-align:center}
+.arch-cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--space-3)}
+.arch-cat{display:flex;align-items:center;justify-content:space-between;padding:var(--space-2) var(--space-3);background:var(--bg-secondary);border-radius:var(--radius-md);font-size:var(--text-xs);gap:var(--space-2)}
+.arch-cat-name{font-weight:600;white-space:nowrap}
+.arch-cat-model{font-family:'SF Mono','Fira Code','Cascadia Code',monospace;font-size:9px;color:var(--text-muted);text-align:right;word-break:break-all}
+
+/* ============================================================
+   TEST RESULTS
+   ============================================================ */
+.test-results{position:relative;z-index:1}
+.test-header{text-align:center;margin-bottom:var(--space-16)}
+.test-header .section-subtitle{margin:0 auto}
+.test-summary{display:flex;align-items:center;justify-content:center;gap:var(--space-6);margin-bottom:var(--space-8);flex-wrap:wrap}
+.test-score{display:flex;align-items:baseline;gap:var(--space-2)}
+.test-score-number{font-size:var(--text-6xl);font-weight:800;letter-spacing:-.03em;line-height:1;background:linear-gradient(135deg,var(--accent-free),var(--accent-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.test-score-label{font-size:var(--text-lg);font-weight:600;color:var(--text-secondary)}
+.test-score-label .slash{color:var(--text-muted);margin:0 2px}
+.test-summary-badge{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);background:var(--success-bg);border:1px solid rgba(16,185,129,.2);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600;color:var(--accent-free)}
+.test-summary-badge svg{width:14px;height:14px}
+
+.test-grid{display:grid;grid-template-columns:1fr;gap:var(--space-3)}
+@media(min-width:540px){.test-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:768px){.test-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.test-grid{grid-template-columns:repeat(4,1fr)}}
+.test-card{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4);background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius-lg);transition:all var(--duration-normal)}.test-card:hover{transform:translateY(-2px);border-color:var(--border-hover)}
+.test-card-status{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--success-bg);flex-shrink:0}
+.test-card-status svg{width:14px;height:14px;color:var(--accent-free)}
+.test-card-info{flex:1;min-width:0}
+.test-card-agent{font-size:var(--text-sm);font-weight:700;letter-spacing:-.01em}
+.test-card-model{font-size:var(--text-xs);color:var(--text-muted);font-family:'SF Mono','Fira Code','Cascadia Code',monospace;margin-top:2px;word-break:break-all}
+.test-card-role{font-size:10px;color:var(--accent-primary);text-transform:uppercase;letter-spacing:.06em;font-weight:600;flex-shrink:0}
+
+/* ============================================================
+   CODE SNIPPET
+   ============================================================ */
+.code-section{position:relative;z-index:1}
+.code-header{text-align:center;margin-bottom:var(--space-12)}
+.code-header .section-subtitle{margin:0 auto}
+
+.code-block{background:var(--code-bg);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);overflow:hidden;max-width:780px;margin:0 auto;box-shadow:var(--shadow-card)}
+.code-header-bar{display:flex;align-items:center;justify-content:space-between;padding:var(--space-3) var(--space-5);border-bottom:1px solid var(--border-subtle);background:var(--bg-secondary)}
+.code-dots{display:flex;gap:6px}
+.code-dots span{width:10px;height:10px;border-radius:50%}
+.code-dots span:nth-child(1){background:#ff5f56}
+.code-dots span:nth-child(2){background:#ffbd2e}
+.code-dots span:nth-child(3){background:#27c93f}
+.code-filename{font-size:var(--text-xs);color:var(--text-muted);font-family:'SF Mono','Fira Code','Cascadia Code',monospace}
+.code-copy{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-1) var(--space-3);font-size:var(--text-xs);font-weight:600;color:var(--text-secondary);background:var(--bg-tertiary);border-radius:var(--radius-sm);transition:all var(--duration-fast)}.code-copy:hover{color:var(--text-primary);background:var(--bg-card-hover)}
+.code-copy svg{width:12px;height:12px}
+.code-copy.copied{color:var(--accent-free)}
+.code-pre{overflow-x:auto;padding:var(--space-5);font-size:var(--text-xs);line-height:1.6;font-family:'SF Mono','Fira Code','Cascadia Code',monospace;color:var(--code-text);tab-size:2}
+.code-pre .line{display:block}
+.code-pre .kw{color:var(--syntax-key)}
+.code-pre .str{color:var(--syntax-str)}
+.code-pre .fn{color:var(--syntax-fn)}
+.code-pre .op{color:var(--syntax-op)}
+.code-pre .num{color:var(--syntax-num)}
+.code-pre .bool{color:var(--syntax-bool)}
+.code-pre .cm{color:var(--text-muted);font-style:italic}
+.code-pre .indent-1{padding-left:1.5em}
+.code-pre .indent-2{padding-left:3em}
+.code-pre .indent-3{padding-left:4.5em}
+
+/* ============================================================
+   CTA / FOOTER
+   ============================================================ */
+.cta{position:relative;z-index:1;padding:var(--space-20) 0;text-align:center}
+.cta-box{background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(20,184,166,.06));border:1px solid var(--border-card);border-radius:var(--radius-2xl);padding:var(--space-12) var(--space-6);max-width:800px;margin:0 auto}
+.cta h2{font-size:var(--text-3xl);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:var(--space-4)}
+@media(min-width:768px){.cta h2{font-size:var(--text-4xl)}}
+.cta p{color:var(--text-secondary);max-width:520px;margin:0 auto var(--space-8);line-height:1.7}
+.install-cmd{display:inline-flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-5);background:var(--code-bg);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);font-family:'SF Mono','Fira Code','Cascadia Code',monospace;font-size:var(--text-sm);color:var(--code-text);margin-top:var(--space-4);position:relative}
+.install-cmd .prompt{color:var(--accent-free);margin-right:var(--space-1)}
+.install-cmd .copy-btn{display:flex;align-items:center;gap:4px;padding:4px 10px;font-size:10px;font-weight:600;color:var(--text-secondary);background:var(--bg-tertiary);border-radius:var(--radius-sm);cursor:pointer;transition:all var(--duration-fast);font-family:inherit}
+.install-cmd .copy-btn:hover{color:var(--text-primary);background:var(--bg-card-hover)}
+
+.footer{position:relative;z-index:1;padding:var(--space-8) 0;border-top:1px solid var(--border-subtle)}
+.footer .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.footer-text{font-size:var(--text-xs);color:var(--text-muted)}
+.footer-links{display:flex;gap:var(--space-5)}
+.footer-links a{font-size:var(--text-xs);color:var(--text-muted)}
+.footer-links a:hover{color:var(--text-secondary)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:767px){
+  .agent-floats{display:none}
+  .hero h1{font-size:var(--text-4xl)}
+  .arch-center{width:100px;height:100px}
+  .arch-center span{font-size:10px}
+  .arch-ring{grid-template-columns:repeat(2,1fr)}
+  .step:not(:last-child){border-bottom:1px solid var(--border-subtle);padding-bottom:var(--space-8);margin-bottom:var(--space-4)}
+  .install-cmd{flex-wrap:wrap;gap:var(--space-2)}
+  .test-score-number{font-size:var(--text-4xl)}
+}
+@media(min-width:768px){
+  .arch-ring{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:1024px){
+  .arch-ring{grid-template-columns:repeat(7,1fr)}
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.reveal-scale{opacity:1;transform:none}
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ============================================================
+   SKIP LINK
+   ============================================================ */
+.skip-link{position:absolute;top:-100%;left:var(--space-4);padding:var(--space-2) var(--space-4);background:var(--accent-primary);color:#fff;border-radius:var(--radius-md);z-index:200;font-size:var(--text-sm);font-weight:600;transition:top var(--duration-fast)}
+.skip-link:focus{top:var(--space-4)}
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.section-divider{position:relative;z-index:1;height:1px;background:linear-gradient(90deg,transparent,var(--border-subtle),transparent);max-width:600px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<!-- SKIP LINK -->
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ANIMATED BACKGROUND -->
+<div class="bg-mesh" aria-hidden="true">
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+</div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" role="banner">
+  <nav class="container" aria-label="Main navigation">
+    <a href="#" class="navbar-logo" aria-label="oh-my-openagent home">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <path d="M14 8v12M8 14h12" stroke="var(--accent-primary)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="3" fill="var(--accent-primary)"/>
+      </svg>
+      <span>oh-my-<span>openagent</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#features" aria-label="Features section">Features</a>
+      <a href="#how-it-works" aria-label="How it works">How It Works</a>
+      <a href="#architecture" aria-label="Architecture">Architecture</a>
+      <a href="#tests" aria-label="Test results">Tests</a>
+      <a href="#code" aria-label="Configuration">Config</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" type="button">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-label="Hero">
+  <div class="agent-floats" aria-hidden="true">
+    <span class="agent-float">✨ oracle</span>
+    <span class="agent-float">⚡ explore</span>
+    <span class="agent-float">📚 librarian</span>
+    <span class="agent-float">🧠 metis</span>
+    <span class="agent-float">🎯 momus</span>
+    <span class="agent-float">🤖 sisyphus-junior</span>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-badge reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      7/7 Specialized Agents — All Free
+    </div>
+    <h1 class="reveal" style="transition-delay:.1s">
+      Free Specialized Agents<br>
+      <span class="gradient-text">for OpenCode</span>
+    </h1>
+    <p class="reveal" style="transition-delay:.2s">
+      Zero-config parallel execution of specialized AI sub-agents. Each agent optimized for a specific task — running concurrently, costing nothing.
+    </p>
+    <div class="hero-actions reveal" style="transition-delay:.3s">
+      <a href="#code" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Get Started
+      </a>
+      <a href="#features" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        Learn More
+      </a>
+    </div>
+    <div class="hero-stats reveal" style="transition-delay:.4s">
+      <div class="hero-stat">
+        <div class="hero-stat-number"><span class="accent-free">7</span></div>
+        <div class="hero-stat-label">Specialized Agents</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number"><span class="accent-primary">100</span>%</div>
+        <div class="hero-stat-label">Test Pass Rate</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number"><span class="accent-free">$0</span></div>
+        <div class="hero-stat-label">Cost to Run</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number"><span class="accent-primary">8</span></div>
+        <div class="hero-stat-label">Model Categories</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- FEATURES -->
+<section id="features" class="section features" aria-label="Features and advantages">
+  <div class="container">
+    <div class="features-header">
+      <span class="section-label">Advantages</span>
+      <h2 class="section-title">Built for Performance</h2>
+      <p class="section-subtitle">Every agent is purpose-built for a specific role, eliminating context waste and maximizing throughput.</p>
+    </div>
+    <div class="features-grid">
+      <article class="feature-card reveal-scale">
+        <div class="feature-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        </div>
+        <h3>Parallel Execution</h3>
+        <p>All 7 sub-agents run simultaneously — no sequential bottlenecks. Dramatically reduces response latency for complex tasks.</p>
+        <span class="tag tag-core">Core</span>
+      </article>
+      <article class="feature-card reveal-scale" style="transition-delay:.05s">
+        <div class="feature-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Model Specialization</h3>
+        <p>Each agent uses the optimal free model for its task — coding, research, planning, or critique. No one-size-fits-all compromise.</p>
+        <span class="tag tag-free">Free</span>
+      </article>
+      <article class="feature-card reveal-scale" style="transition-delay:.1s">
+        <div class="feature-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Cost Efficiency</h3>
+        <p>All models are free-tier compatible. Run complex agentic workflows without burning through API credits.</p>
+        <span class="tag tag-free">Free</span>
+      </article>
+      <article class="feature-card reveal-scale" style="transition-delay:.15s">
+        <div class="feature-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10h-10V2z"/><path d="M22 12a10 10 0 0 0-10-10v10h10z"/></svg>
+        </div>
+        <h3>Temperature Control</h3>
+        <p>Fine-grained temperature per agent — precise coding (0.1), creative writing (0.5), or exploratory research (0.8).</p>
+        <span class="tag tag-pro">Configurable</span>
+      </article>
+      <article class="feature-card reveal-scale" style="transition-delay:.2s">
+        <div class="feature-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Resilience</h3>
+        <p>If one agent fails, others continue working. Partial results are still returned — no single point of failure.</p>
+        <span class="tag tag-core">Core</span>
+      </article>
+      <article class="feature-card reveal-scale" style="transition-delay:.25s">
+        <div class="feature-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <h3>Zero Config Overhead</h3>
+        <p>Drop in the JSON config and you're done. No complex setup, no dependency hell, no Docker containers.</p>
+        <span class="tag tag-free">Free</span>
+      </article>
+      <article class="feature-card reveal-scale" style="transition-delay:.3s">
+        <div class="feature-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        </div>
+        <h3>Free Models</h3>
+        <p>Access deepseek-v4-flash-free, mimo-v2.5-free, minimax-m3-free, and nemotron-3-ultra-free — no API key required.</p>
+        <span class="tag tag-free">Free</span>
+      </article>
+      <article class="feature-card reveal-scale" style="transition-delay:.35s">
+        <div class="feature-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <h3>Easy Override</h3>
+        <p>Override any agent's model or temperature inline. Per-category routing lets you fine-tune behavior without starting over.</p>
+        <span class="tag tag-pro">Flexible</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="section how-it-works" aria-label="How it works">
+  <div class="container">
+    <div class="how-header">
+      <span class="section-label">Process</span>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">A single user request fans out into parallel specialized agents, then aggregates results into one coherent response.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-number">1</div>
+        <h3>User Request</h3>
+        <p>You describe a complex task — code review, research, debugging, or creative generation.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:.1s">
+        <span class="step-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+        <div class="step-number">2</div>
+        <h3>Orchestrator</h3>
+        <p>The orchestrator analyzes intent, selects relevant agents, and distributes sub-tasks.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:.2s">
+        <span class="step-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+        <div class="step-number">3</div>
+        <h3>Parallel Sub-Agents</h3>
+        <p>Up to 7 specialized agents execute concurrently — each with its own model and temperature.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:.3s">
+        <span class="step-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+        <div class="step-number">4</div>
+        <h3>Aggregated Result</h3>
+        <p>Results merge into a single, cohesive response with contributions from every agent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" class="section architecture" aria-label="Architecture diagram">
+  <div class="container">
+    <div class="arch-header">
+      <span class="section-label">System Design</span>
+      <h2 class="section-title">Architecture</h2>
+      <p class="section-subtitle">Seven specialized agents organized around an orchestrator, each with an optimized free model and configurable behavior.</p>
+    </div>
+    <div class="arch-diagram">
+      <!-- Center: Orchestrator -->
+      <div class="arch-center reveal-scale" role="figure" aria-label="Orchestrator at center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        <span>Orchestrator</span>
+      </div>
+
+      <!-- Agent Nodes -->
+      <div class="arch-ring">
+        <article class="arch-node reveal-scale" style="transition-delay:.05s">
+          <div class="arch-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+          <div class="arch-node-name">oracle</div>
+          <div class="arch-node-model">deepseek-v4-flash-free</div>
+        </article>
+        <article class="arch-node reveal-scale" style="transition-delay:.1s">
+          <div class="arch-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+          <div class="arch-node-name">explore</div>
+          <div class="arch-node-model">mimo-v2.5-free</div>
+        </article>
+        <article class="arch-node reveal-scale" style="transition-delay:.15s">
+          <div class="arch-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+          <div class="arch-node-name">librarian</div>
+          <div class="arch-node-model">minimax-m3-free</div>
+        </article>
+        <article class="arch-node reveal-scale" style="transition-delay:.2s">
+          <div class="arch-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+          <div class="arch-node-name">metis</div>
+          <div class="arch-node-model">deepseek-v4-flash-free</div>
+        </article>
+        <article class="arch-node reveal-scale" style="transition-delay:.25s">
+          <div class="arch-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 15h8"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg></div>
+          <div class="arch-node-name">momus</div>
+          <div class="arch-node-model">deepseek-v4-flash-free</div>
+        </article>
+        <article class="arch-node reveal-scale" style="transition-delay:.3s">
+          <div class="arch-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <div class="arch-node-name">sisyphus-junior</div>
+          <div class="arch-node-model">deepseek-v4-flash-free</div>
+        </article>
+        <article class="arch-node reveal-scale" style="transition-delay:.35s">
+          <div class="arch-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div class="arch-node-name">multimodal-looker</div>
+          <div class="arch-node-model">mimo-v2.5-free</div>
+        </article>
+      </div>
+
+      <!-- Categories -->
+      <div class="arch-categories reveal">
+        <h4>Category Routing</h4>
+        <div class="arch-cat-grid">
+          <span class="arch-cat"><span class="arch-cat-name">quick</span><span class="arch-cat-model">nemotron-3-ultra-free</span></span>
+          <span class="arch-cat"><span class="arch-cat-name">deep</span><span class="arch-cat-model">deepseek-v4-flash-free</span></span>
+          <span class="arch-cat"><span class="arch-cat-name">visual-engineering</span><span class="arch-cat-model">deepseek-v4-flash-free</span></span>
+          <span class="arch-cat"><span class="arch-cat-name">ultrabrain</span><span class="arch-cat-model">deepseek-v4-flash-free</span></span>
+          <span class="arch-cat"><span class="arch-cat-name">artistry</span><span class="arch-cat-model">deepseek-v4-flash-free</span></span>
+          <span class="arch-cat"><span class="arch-cat-name">unspecified-low</span><span class="arch-cat-model">nemotron-3-ultra-free</span></span>
+          <span class="arch-cat"><span class="arch-cat-name">unspecified-high</span><span class="arch-cat-model">deepseek-v4-flash-free</span></span>
+          <span class="arch-cat"><span class="arch-cat-name">writing</span><span class="arch-cat-model">mimo-v2.5-free</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- TEST RESULTS -->
+<section id="tests" class="section test-results" aria-label="Test results">
+  <div class="container">
+    <div class="test-header">
+      <span class="section-label">Validation</span>
+      <h2 class="section-title">Test Results</h2>
+      <p class="section-subtitle">Every agent was tested end-to-end with real queries. All 7 passed — proving each model routes correctly and responds as expected.</p>
+    </div>
+    <div class="test-summary reveal">
+      <div class="test-score">
+        <span class="test-score-number">7</span>
+        <span class="test-score-label">/<span class="slash">7</span> Passed</span>
+      </div>
+      <span class="test-summary-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        All Tests Passing
+      </span>
+    </div>
+    <div class="test-grid">
+      <article class="test-card reveal-scale" style="transition-delay:.05s">
+        <div class="test-card-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="test-card-info">
+          <div class="test-card-agent">explore</div>
+          <div class="test-card-model">mimo-v2.5-free</div>
+        </div>
+        <span class="test-card-role">Research</span>
+      </article>
+      <article class="test-card reveal-scale" style="transition-delay:.1s">
+        <div class="test-card-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="test-card-info">
+          <div class="test-card-agent">oracle</div>
+          <div class="test-card-model">deepseek-v4-flash-free</div>
+        </div>
+        <span class="test-card-role">Validation</span>
+      </article>
+      <article class="test-card reveal-scale" style="transition-delay:.15s">
+        <div class="test-card-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="test-card-info">
+          <div class="test-card-agent">librarian</div>
+          <div class="test-card-model">minimax-m3-free</div>
+        </div>
+        <span class="test-card-role">Knowledge</span>
+      </article>
+      <article class="test-card reveal-scale" style="transition-delay:.2s">
+        <div class="test-card-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="test-card-info">
+          <div class="test-card-agent">metis</div>
+          <div class="test-card-model">deepseek-v4-flash-free</div>
+        </div>
+        <span class="test-card-role">Planning</span>
+      </article>
+      <article class="test-card reveal-scale" style="transition-delay:.25s">
+        <div class="test-card-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="test-card-info">
+          <div class="test-card-agent">momus</div>
+          <div class="test-card-model">deepseek-v4-flash-free</div>
+        </div>
+        <span class="test-card-role">Critique</span>
+      </article>
+      <article class="test-card reveal-scale" style="transition-delay:.3s">
+        <div class="test-card-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="test-card-info">
+          <div class="test-card-agent">category=quick</div>
+          <div class="test-card-model">nemotron-3-ultra-free</div>
+        </div>
+        <span class="test-card-role">Fast</span>
+      </article>
+      <article class="test-card reveal-scale" style="transition-delay:.35s">
+        <div class="test-card-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="test-card-info">
+          <div class="test-card-agent">general</div>
+          <div class="test-card-model">nemotron-3-ultra-free</div>
+        </div>
+        <span class="test-card-role">General</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- CODE SNIPPET -->
+<section id="code" class="section code-section" aria-label="Configuration code">
+  <div class="container">
+    <div class="code-header">
+      <span class="section-label">Configuration</span>
+      <h2 class="section-title">One Config to Rule Them All</h2>
+      <p class="section-subtitle">Drop this into your OpenCode workspace and instantly unlock 7 specialized agents. No plugins, no npm install, no complexity.</p>
+    </div>
+    <div class="code-block reveal-scale">
+      <div class="code-header-bar">
+        <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="code-filename">oh-my-openagent.json</span>
+        <button class="code-copy" id="copyBtn" aria-label="Copy configuration to clipboard" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre class="code-pre" id="codePre"><code><span class="line">{</span>
+<span class="line indent-1"><span class="str">"agents"</span>: {</span>
+<span class="line indent-2"><span class="str">"oracle"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/deepseek-v4-flash-free"</span>, <span class="str">"temperature"</span>: <span class="num">0.1</span> },</span>
+<span class="line indent-2"><span class="str">"explore"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/mimo-v2.5-free"</span>, <span class="str">"temperature"</span>: <span class="num">0.1</span> },</span>
+<span class="line indent-2"><span class="str">"librarian"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/minimax-m3-free"</span>, <span class="str">"temperature"</span>: <span class="num">0.1</span> },</span>
+<span class="line indent-2"><span class="str">"metis"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/deepseek-v4-flash-free"</span>, <span class="str">"temperature"</span>: <span class="num">0.2</span> },</span>
+<span class="line indent-2"><span class="str">"momus"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/deepseek-v4-flash-free"</span>, <span class="str">"temperature"</span>: <span class="num">0.1</span> },</span>
+<span class="line indent-2"><span class="str">"sisyphus-junior"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/deepseek-v4-flash-free"</span>, <span class="str">"temperature"</span>: <span class="num">0.1</span> },</span>
+<span class="line indent-2"><span class="str">"multimodal-looker"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/mimo-v2.5-free"</span>, <span class="str">"temperature"</span>: <span class="num">0.1</span> }</span>
+<span class="line indent-1">},</span>
+<span class="line indent-1"><span class="str">"categories"</span>: {</span>
+<span class="line indent-2"><span class="str">"quick"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/nemotron-3-ultra-free"</span> },</span>
+<span class="line indent-2"><span class="str">"deep"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/deepseek-v4-flash-free"</span> },</span>
+<span class="line indent-2"><span class="str">"visual-engineering"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/deepseek-v4-flash-free"</span> },</span>
+<span class="line indent-2"><span class="str">"ultrabrain"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/deepseek-v4-flash-free"</span> },</span>
+<span class="line indent-2"><span class="str">"artistry"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/deepseek-v4-flash-free"</span> },</span>
+<span class="line indent-2"><span class="str">"unspecified-low"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/nemotron-3-ultra-free"</span> },</span>
+<span class="line indent-2"><span class="str">"unspecified-high"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/deepseek-v4-flash-free"</span> },</span>
+<span class="line indent-2"><span class="str">"writing"</span>: { <span class="str">"model"</span>: <span class="str">"opencode/mimo-v2.5-free"</span> }</span>
+<span class="line indent-1">}</span>
+<span class="line">}</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" aria-label="Get started">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2>Ready to Supercharge Your OpenCode?</h2>
+      <p>Copy the config, drop it into your workspace, and watch 7 specialized agents transform your development workflow.</p>
+      <div class="hero-actions">
+        <a href="#code" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Copy Config
+        </a>
+        <a href="#architecture" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          View Architecture
+        </a>
+      </div>
+      <div class="install-cmd">
+        <span><span class="prompt">$</span> opencode plugin add oh-my-openagent</span>
+        <button class="copy-btn" id="installCopyBtn" type="button" aria-label="Copy install command">Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <span class="footer-text">&copy; 2026 oh-my-openagent. Free and open source.</span>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#features">Features</a>
+      <a href="#code">Config</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ============================================================
+   JAVASCRIPT
+   ============================================================ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ------ THEME TOGGLE ------ */
+  const html = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+
+  // Load persisted theme
+  const stored = localStorage.getItem('theme');
+  if (stored) {
+    html.setAttribute('data-theme', stored);
+  } else {
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    html.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+  }
+
+  toggle.addEventListener('click', function() {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+
+  /* ------ NAVBAR SCROLL ------ */
+  const navbar = document.querySelector('.navbar');
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', function() {
+    const y = window.scrollY;
+    if (y > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+    lastScroll = y;
+  }, { passive: true });
+
+  /* ------ SCROLL REVEAL ANIMATIONS ------ */
+  const revealElements = document.querySelectorAll('.reveal, .reveal-scale');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(function(el) {
+      observer.observe(el);
+    });
+  } else {
+    // Fallback: make all visible
+    revealElements.forEach(function(el) {
+      el.classList.add('visible');
+    });
+  }
+
+  /* ------ COUNTER ANIMATION for test score ------ */
+  var scoreNum = document.querySelector('.test-score-number');
+  if (scoreNum) {
+    var scoreObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          // Animate from 0 to 7
+          var start = null;
+          var duration = 900;
+          function step(timestamp) {
+            if (!start) start = timestamp;
+            var progress = Math.min((timestamp - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+            var current = Math.floor(eased * 7);
+            scoreNum.textContent = current;
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              scoreNum.textContent = '7';
+            }
+          }
+          requestAnimationFrame(step);
+          scoreObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    scoreObserver.observe(scoreNum);
+  }
+
+  /* ------ CODE COPY ------ */
+  const copyBtn = document.getElementById('copyBtn');
+  const codePre = document.getElementById('codePre');
+
+  function getConfigText() {
+    // Map indent classes to spaces for proper JSON formatting
+    var indentMap = { 'indent-1': 2, 'indent-2': 4, 'indent-3': 6 };
+    var lines = Array.from(codePre.querySelectorAll('.line'));
+    return lines.map(function(line) {
+      var indent = 0;
+      for (var cls in indentMap) {
+        if (line.classList.contains(cls)) { indent = indentMap[cls]; break; }
+      }
+      return ' '.repeat(indent) + line.textContent;
+    }).join('\n');
+  }
+
+  copyBtn.addEventListener('click', function() {
+    const text = getConfigText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showCopied(copyBtn);
+      }).catch(function() {
+        fallbackCopy(text, copyBtn);
+      });
+    } else {
+      fallbackCopy(text, copyBtn);
+    }
+  });
+
+  function fallbackCopy(text, btn) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showCopied(btn);
+    } catch(e) {
+      // silent
+    }
+    document.body.removeChild(ta);
+  }
+
+  function showCopied(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.innerHTML = orig;
+      btn.classList.remove('copied');
+    }, 2000);
+  }
+
+  /* ------ INSTALL COMMAND COPY ------ */
+  const installCopy = document.getElementById('installCopyBtn');
+  if (installCopy) {
+    installCopy.addEventListener('click', function() {
+      const text = installCopy.previousElementSibling.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          const orig = installCopy.textContent;
+          installCopy.textContent = 'Copied!';
+          setTimeout(function() { installCopy.textContent = orig; }, 2000);
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch(e) {}
+        document.body.removeChild(ta);
+        const orig = installCopy.textContent;
+        installCopy.textContent = 'Copied!';
+        setTimeout(function() { installCopy.textContent = orig; }, 2000);
+      }
+    });
+  }
+
+  /* ------ SMOOTH SCROLL FOR NAV LINKS ------ */
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+        // Update focus for accessibility
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

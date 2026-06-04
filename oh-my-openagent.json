@@ -1,0 +1,21 @@
+{
+  "agents": {
+    "oracle":            { "model": "opencode/deepseek-v4-flash-free",  "temperature": 0.1 },
+    "explore":           { "model": "opencode/mimo-v2.5-free",          "temperature": 0.1 },
+    "librarian":         { "model": "opencode/minimax-m3-free",         "temperature": 0.1 },
+    "metis":             { "model": "opencode/deepseek-v4-flash-free",  "temperature": 0.2 },
+    "momus":             { "model": "opencode/deepseek-v4-flash-free",  "temperature": 0.1 },
+    "sisyphus-junior":   { "model": "opencode/deepseek-v4-flash-free",  "temperature": 0.1 },
+    "multimodal-looker": { "model": "opencode/mimo-v2.5-free",          "temperature": 0.1 }
+  },
+  "categories": {
+    "quick":              { "model": "opencode/nemotron-3-ultra-free" },
+    "deep":               { "model": "opencode/deepseek-v4-flash-free" },
+    "visual-engineering": { "model": "opencode/deepseek-v4-flash-free" },
+    "ultrabrain":         { "model": "opencode/deepseek-v4-flash-free" },
+    "artistry":           { "model": "opencode/deepseek-v4-flash-free" },
+    "unspecified-low":    { "model": "opencode/nemotron-3-ultra-free" },
+    "unspecified-high":   { "model": "opencode/deepseek-v4-flash-free" },
+    "writing":            { "model": "opencode/mimo-v2.5-free" }
+  }
+}
